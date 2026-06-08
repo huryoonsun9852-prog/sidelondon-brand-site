@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side London Brand Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff;
+      --ink: #050505;
+      --muted: #777;
+      --soft: #f4f4f4;
+      --line: rgba(0,0,0,.12);
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Noto Sans KR", Arial, sans-serif;
+      letter-spacing: -0.04em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: 0; background: none; cursor: pointer; }
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      gap: 22px;
+      font-size: clamp(24px, 2.4vw, 34px);
+      line-height: 1;
+      letter-spacing: -0.09em;
+      font-weight: 300;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav a:hover,
+    .nav a.active { color: var(--ink); }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      position: relative;
+      padding-top: 34px;
+    }
+
+    .hero-archive {
+      position: absolute;
+      right: 0;
+      top: 34px;
+      text-align: right;
+      color: #626262;
+    }
+
+    .hero-archive strong {
+      display: block;
+      font-size: clamp(16px, 1.7vw, 21px);
+      font-weight: 400;
+      margin-bottom: 36px;
+    }
+
+    .hero-archive p {
+      width: min(360px, 90vw);
+      font-size: clamp(17px, 1.65vw, 20px);
+      line-height: 1.32;
+      margin: 0;
+    }
+
+    .hero-kicker {
+      position: absolute;
+      left: 0;
+      top: 170px;
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #6f747a;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      position: absolute;
+      left: 0;
+      bottom: 32px;
+      margin: 0;
+      font-size: clamp(96px, 16vw, 214px);
+      line-height: .83;
+      letter-spacing: -0.095em;
+      font-weight: 500;
+    }
+
+    .hero-title span { display: block; }
+
+    .section { padding: 118px 0; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .55fr 1fr;
+      gap: 78px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: clamp(56px, 7.5vw, 108px);
+      line-height: .92;
+      letter-spacing: -0.09em;
+      font-weight: 300;
+      margin: 0;
+    }
+
+    .section-copy {
+      max-width: 540px;
+      font-size: 18px;
+      line-height: 1.48;
+      color: #242424;
+      margin: 0;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 18px;
+    }
+
+    .overview-card {
+      min-height: 360px;
+      padding: 36px;
+      background: var(--soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .overview-card h3 {
+      margin: 0;
+      font-size: clamp(42px, 5vw, 76px);
+      line-height: .94;
+      letter-spacing: -0.085em;
+      font-weight: 300;
+    }
+
+    .overview-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 420px;
+    }
+
+    .index-list {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 14px;
+    }
+
+    .index-item {
+      min-height: 120px;
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .index-item:hover {
+      background: var(--soft);
+      transform: translateY(-4px);
+    }
+
+    .num {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .index-name {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.075em;
+      font-weight: 300;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .system-card {
+      min-height: 270px;
+      background: var(--soft);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .system-card.dark {
+      background: #050505;
+      color: #fff;
+    }
+
+    .system-card h3 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(38px, 4.4vw, 58px);
+      line-height: .95;
+      letter-spacing: -0.085em;
+      font-weight: 300;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .applications {
+      padding-bottom: 140px;
+    }
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr 230px;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .project-side {
+      position: sticky;
+      top: 98px;
+      min-height: 280px;
+    }
+
+    .project-side h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: -0.055em;
+      font-weight: 400;
+    }
+
+    .project-side p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 58px;
+    }
+
+    .project-card {
+      display: block;
+      position: relative;
+      transition: transform .22s ease;
+    }
+
+    .project-card:hover { transform: translateY(-6px); }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 10px;
+    }
+
+    .project-name {
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      font-weight: 400;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      background: #050505;
+      color: #fff;
+      padding: 3px 7px 4px;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+    }
+
+    .project-thumb {
+      height: 410px;
+      background: #d7d7d7;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-thumb img {
+      filter: grayscale(1) contrast(.98);
+      transform: scale(1.01);
+      transition: transform .5s ease, filter .5s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.045);
+      filter: grayscale(1) contrast(1.06);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: auto 42px 42px 42px;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(12px);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-overlay h3 {
+      margin: 0;
+      font-size: 42px;
+      line-height: .95;
+      letter-spacing: -0.085em;
+      font-weight: 300;
+    }
+
+    .project-overlay span {
+      font-size: 14px;
+      color: #111;
+    }
+
+    .contact-side {
+      position: sticky;
+      top: 98px;
+      text-align: right;
+      font-size: 23px;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .filters {
+      margin-top: 46px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      padding: 10px 17px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .filter.active {
+      background: #050505;
+      color: #fff;
+    }
+
+    .cta {
+      padding: 100px 0 80px;
+    }
+
+    .cta-box {
+      min-height: 360px;
+      background: #050505;
+      color: #fff;
+      padding: 72px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cta-box::after {
+      content: "Side London";
+      position: absolute;
+      right: -24px;
+      bottom: -30px;
+      font-size: clamp(86px, 14vw, 190px);
+      line-height: .8;
+      letter-spacing: -0.1em;
+      color: rgba(255,255,255,.1);
+    }
+
+    .cta h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 20px;
+      font-size: clamp(70px, 10vw, 130px);
+      line-height: .9;
+      letter-spacing: -0.09em;
+      font-weight: 300;
+    }
+
+    .cta p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 500px;
+      color: rgba(255,255,255,.72);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .footer {
+      padding: 42px 0 72px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+    /* v9 logo system section */
+    .logo-system-v9 {
+      display: grid;
+      gap: 78px;
+    }
+
+    .logo-cards-v9 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .logo-card-v9 {
+      min-height: 280px;
+      background: var(--paper);
+      padding: 28px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+    }
+
+    .logo-card-v9.dark {
+      background: #050505;
+      color: #fff;
+    }
+
+    .logo-card-v9 .logo-mark-v9 {
+      font-size: clamp(34px, 3.5vw, 54px);
+      line-height: 1;
+      letter-spacing: -0.09em;
+      font-weight: 300;
+      text-align: center;
+    }
+
+    .logo-card-v9 .logo-mark-v9.small {
+      font-size: clamp(28px, 2.6vw, 42px);
+    }
+
+    .logo-detail-v9 {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .logo-detail-left-v9 {
+      display: grid;
+      gap: 30px;
+    }
+
+    .primary-wordmark-v9 {
+      font-size: clamp(54px, 6vw, 86px);
+      line-height: 1;
+      letter-spacing: -0.095em;
+      font-weight: 300;
+      margin: 18px 0 8px;
+    }
+
+    .logo-image-label-v9 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .logo-image-frame-v9 {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.06);
+      padding: 8px;
+      width: 100%;
+    }
+
+    .logo-image-frame-v9 img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: none;
+    }
+
+    .logo-minimum-v9 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 680px;
+    }
+
+    .usage-panel-v9 {
+      padding-top: 18px;
+    }
+
+    .usage-panel-v9 h3 {
+      font-size: clamp(28px, 2.7vw, 38px);
+      line-height: 1.05;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+      margin: 0 0 18px;
+    }
+
+    .usage-panel-v9 .lead-rule-v9 {
+      margin: 0 0 54px;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .usage-rule-list-v9 {
+      display: grid;
+      gap: 34px;
+      padding-top: 34px;
+      border-top: 1px solid rgba(0,0,0,.12);
+    }
+
+    .usage-rule-v9 h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .usage-rule-v9 p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #111;
+    }
+
+    
+    /* v10 refined Color + Typography + Applications */
+    .color-system-v10 {
+      display: grid;
+      gap: 42px;
+    }
+
+    .color-swatch-grid-v10 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .color-swatch-v10 {
+      min-height: 320px;
+      background: var(--chip);
+      color: var(--text-color, #050505);
+      border: 1px solid rgba(0,0,0,.08);
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .color-swatch-v10.black {
+      --text-color: #fff;
+      border-color: transparent;
+    }
+
+    .color-swatch-v10 h3 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 3vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.08em;
+      font-weight: 300;
+    }
+
+    .color-swatch-v10 p {
+      margin: 0;
+      color: currentColor;
+      opacity: .78;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .color-spec-list-v10 {
+      display: grid;
+      border-top: 1px solid rgba(0,0,0,.08);
+    }
+
+    .color-spec-row-v10 {
+      min-height: 190px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 80px;
+      align-items: start;
+      padding: 34px 0;
+      background: var(--row-bg);
+      color: var(--row-text, #050505);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+
+    .color-spec-row-v10 .spec-label {
+      padding-left: 28px;
+      font-size: 21px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-weight: 400;
+    }
+
+    .color-spec-row-v10 .spec-values {
+      font-size: 21px;
+      line-height: 1.45;
+      letter-spacing: -0.035em;
+      font-weight: 400;
+    }
+
+    .type-section-v10 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .type-panel-v10 {
+      background: var(--soft);
+      padding: 38px 52px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 86px;
+      align-items: center;
+      min-height: 310px;
+    }
+
+    .type-left-v10 {
+      display: grid;
+      gap: 16px;
+      align-content: center;
+    }
+
+    .type-left-v10 .type-label {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .type-glyph-v10 {
+      font-size: clamp(110px, 12vw, 176px);
+      line-height: .8;
+      letter-spacing: -0.11em;
+      font-weight: 300;
+    }
+
+    .type-right-v10 h3 {
+      margin: 0 0 24px;
+      max-width: 760px;
+      font-size: clamp(54px, 6vw, 94px);
+      line-height: .92;
+      letter-spacing: -0.095em;
+      font-weight: 300;
+    }
+
+    .type-right-v10 p {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.45;
+      letter-spacing: -0.045em;
+    }
+
+    .type-scale-v10 {
+      margin-top: 20px;
+      background: var(--soft);
+      padding: 44px 52px;
+    }
+
+    .type-scale-row-v10 {
+      display: grid;
+      grid-template-columns: 120px 1fr 90px;
+      gap: 34px;
+      align-items: baseline;
+      min-height: 78px;
+    }
+
+    .type-scale-row-v10 + .type-scale-row-v10 {
+      padding-top: 20px;
+      margin-top: 14px;
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+
+    .type-scale-row-v10 .scale-label {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .type-scale-row-v10 .scale-copy {
+      line-height: 1.04;
+      letter-spacing: -0.075em;
+      font-weight: 300;
+    }
+
+    .type-scale-row-v10 .scale-size {
+      color: var(--muted);
+      text-align: right;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .type-scale-row-v10 .h1 { font-size: clamp(44px, 5.2vw, 70px); }
+    .type-scale-row-v10 .h2 { font-size: clamp(34px, 3.8vw, 48px); }
+    .type-scale-row-v10 .body { font-size: 18px; letter-spacing: -0.045em; }
+
+    .applications .project-list {
+      gap: 48px;
+    }
+
+    .project-thumb.small-preview {
+      height: 300px;
+    }
+
+    
+    /* v11 Color System: merged swatch + RGB/CMYK details */
+    .color-system-v11 {
+      display: grid;
+      gap: 0;
+    }
+
+    .color-card-grid-v11 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .color-card-v11 {
+      min-height: 360px;
+      background: var(--chip);
+      color: var(--text-color, #050505);
+      border: 1px solid rgba(0,0,0,.08);
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .color-card-v11.black {
+      --text-color: #fff;
+      border-color: transparent;
+    }
+
+    .color-card-v11 h3 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 3vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.08em;
+      font-weight: 300;
+    }
+
+    .color-card-v11 .hex {
+      margin: 0 0 30px;
+      color: currentColor;
+      opacity: .78;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .color-card-v11 .spec {
+      display: grid;
+      gap: 7px;
+      color: currentColor;
+      opacity: .9;
+      font-size: 15px;
+      line-height: 1.35;
+      letter-spacing: -0.035em;
+    }
+
+    .color-card-v11 .spec-label {
+      font-size: 13px;
+      opacity: .72;
+      margin-bottom: 4px;
+    }
+
+    
+    /* v12: remove grey box from Typography scale block only */
+    .type-scale-v10,
+    .type-scale-v8,
+    .type-scale-panel {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .type-scale-v10 {
+      padding-top: 46px !important;
+      padding-bottom: 46px !important;
+      padding-left: 52px !important;
+      padding-right: 52px !important;
+    }
+
+    .type-scale-v10 .type-scale-row-v10,
+    .type-scale-v8 .scale-row-v8,
+    .type-scale-panel .scale-row-new {
+      background: transparent !important;
+    }
+
+    @media (max-width: 900px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { display: none; }
+      .hero { min-height: 660px; }
+      .hero-archive { left: 0; right: auto; text-align: left; }
+      .hero-kicker { top: 190px; font-size: 11px; }
+      .hero-title { bottom: 44px; font-size: clamp(76px, 24vw, 112px); }
+      .section { padding: 84px 0; }
+      .section-head, .overview-grid, .project-layout { grid-template-columns: 1fr; }
+      .index-list, .system-grid { grid-template-columns: 1fr; }
+      .project-side, .contact-side { position: static; text-align: left; }
+      .project-thumb { height: 310px; }
+      .project-overlay { display: none; }
+      .project-meta { flex-direction: column; }
+      .project-tags { justify-content: flex-start; }
+      .type-scale-v10 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .color-card-grid-v11 {
+        grid-template-columns: 1fr;
+      }
+
+      .color-swatch-grid-v10,
+      .color-spec-row-v10,
+      .type-panel-v10,
+      .type-scale-row-v10 {
+        grid-template-columns: 1fr;
+      }
+      .color-spec-row-v10 {
+        gap: 18px;
+      }
+      .type-panel-v10,
+      .type-scale-v10 {
+        padding: 28px;
+      }
+      .type-scale-row-v10 .scale-size {
+        text-align: left;
+      }
+
+      .logo-cards-v9,
+      .logo-detail-v9,
+      .logo-minimum-v9 {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* v17: Applications — application-item card component */
+    .applications .project-list {
+      display: grid;
+      gap: 54px;
+    }
+
+    .application-item.card {
+      display: block;
+      width: 100%;
+      position: relative;
+      transition: transform .22s ease;
+    }
+
+    .application-item.card:hover {
+      transform: translateY(-4px);
+    }
+
+    .application-item.card .project-meta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 24px;
+      margin-bottom: 10px;
+      min-height: 34px;
+    }
+
+    .application-item.card .project-name {
+      grid-column: 1;
+      justify-self: start;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      font-weight: 400;
+      white-space: normal;
+    }
+
+    .application-item.card .project-tags {
+      grid-column: 2;
+      justify-self: end;
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: flex-start;
+    }
+
+    .application-item.card .thumbnail.media-frame,
+    .application-item.card .project-thumb,
+    .application-item.card .project-thumb.small-preview {
+      width: 100%;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: 16 / 9;
+      background: #eeeeee;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .application-item.card .thumbnail.media-frame img,
+    .application-item.card .thumbnail.media-frame video,
+    .application-item.card .project-thumb img,
+    .application-item.card .project-thumb video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      filter: grayscale(1) contrast(.98);
+      transform: none !important;
+      transition: filter .25s ease;
+      background: #eeeeee;
+    }
+
+    .application-item.card:hover .thumbnail.media-frame img,
+    .application-item.card:hover .project-thumb img {
+      transform: none !important;
+      filter: grayscale(1) contrast(1.04);
+    }
+
+    .application-item.card .project-overlay {
+      inset: auto 24px 24px 24px;
+    }
+
+    @media (max-width: 900px) {
+      .applications .project-list {
+        gap: 42px;
+      }
+
+      .application-item.card .project-meta {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .application-item.card .project-tags {
+        grid-column: 1;
+        justify-self: start;
+        justify-content: flex-start;
+      }
+
+      .application-item.card .thumbnail.media-frame,
+      .application-item.card .project-thumb,
+      .application-item.card .project-thumb.small-preview {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+  
+    /* v18: Fill thumbnail frame for Brochure and Banner only */
+    .application-item.card[href="brochure.html"] .thumbnail.media-frame img,
+    .application-item.card[href="brochure.html"] .project-thumb img,
+    .application-item.card[href="banner.html"] .thumbnail.media-frame img,
+    .application-item.card[href="banner.html"] .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: center center;
+    }
+
+    .application-item.card[href="brochure.html"] .thumbnail.media-frame,
+    .application-item.card[href="brochure.html"] .project-thumb,
+    .application-item.card[href="banner.html"] .thumbnail.media-frame,
+    .application-item.card[href="banner.html"] .project-thumb {
+      background: #eeeeee;
+    }
+
+  
+    /* v19: Fill every Applications thumbnail frame */
+    .application-item.card .thumbnail.media-frame img,
+    .application-item.card .thumbnail.media-frame video,
+    .application-item.card .project-thumb img,
+    .application-item.card .project-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: center center;
+    }
+
+    .application-item.card:hover .thumbnail.media-frame img,
+    .application-item.card:hover .project-thumb img {
+      transform: none !important;
+      filter: grayscale(1) contrast(1.04);
+    }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner container">
+      <a class="wordmark" href="#home"><span>Side</span><span>London</span></a>
+      <nav class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#logo">Logo</a>
+        <a href="#color">Color</a>
+        <a href="#type">Type</a>
+        <a href="#applications">Applications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <div class="hero-archive">
+        <strong>{ Side London Brand Archive }</strong>
+        <p>A contemporary gallery rooted in London’s underground culture.</p>
+      </div>
+      <div class="hero-kicker">Digital Publishing / 2026</div>
+      <h1 class="hero-title">
+        <span>Brand</span>
+        <span>Guidelines</span>
+      </h1>
+    </section>
+
+    <section id="overview" class="section container">
+      <div class="section-head reveal">
+        <h2 class="section-title">BrandKit<br>Overview</h2>
+        <p class="section-copy">Side London’s brand archive is organized as a practical system. Each section gives designers and collaborators clear rules, visual examples and application materials without over-decorating the gallery’s identity.</p>
+      </div>
+
+      <div class="overview-grid reveal">
+        <div class="overview-card">
+          <h3>Index<br>(05)</h3>
+          <p>Logo, color, typography and applications are structured as one continuous archive.</p>
+        </div>
+        <div class="index-list">
+          <a class="index-item" href="#logo"><span class="num">(1.1)</span><span class="index-name">Logo Mark <span>→</span></span></a>
+          <a class="index-item" href="#logo"><span class="num">(1.2)</span><span class="index-name">Construction <span>→</span></span></a>
+          <a class="index-item" href="#color"><span class="num">(2.1)</span><span class="index-name">Color System <span>→</span></span></a>
+          <a class="index-item" href="#type"><span class="num">(3.1)</span><span class="index-name">Typography <span>→</span></span></a>
+          <a class="index-item" href="#applications"><span class="num">(4.1)</span><span class="index-name">Applications <span>→</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="logo" class="section container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Logo<br>System</h2>
+        <p class="section-copy">The Side London wordmark works as a quiet signature. It should not dominate the image; it should identify the space, archive or object with restraint.</p>
+      </div>
+
+      <div class="logo-system-v9 reveal">
+        <div class="logo-cards-v9">
+          <article class="logo-card-v9">
+            <span class="label">Primary Logo</span>
+            <div class="logo-mark-v9">Side&nbsp;&nbsp;London</div>
+            <span class="label">Black on white</span>
+          </article>
+
+          <article class="logo-card-v9 dark">
+            <span class="label">Reversed Logo</span>
+            <div class="logo-mark-v9">Side&nbsp;&nbsp;London</div>
+            <span class="label">White on black</span>
+          </article>
+
+          <article class="logo-card-v9">
+            <span class="label">Minimum Size</span>
+            <div class="logo-mark-v9 small">Side&nbsp;&nbsp;London</div>
+            <span class="label">Print 8mm / Screen 22px</span>
+          </article>
+        </div>
+
+        <div class="logo-detail-v9">
+          <div class="logo-detail-left-v9">
+            <div>
+              <span class="label">Primary Wordmark</span>
+              <div class="primary-wordmark-v9">Side&nbsp;&nbsp;London</div>
+            </div>
+
+            <div>
+              <div class="logo-image-label-v9">Construction / Clearspace</div>
+              <div class="logo-image-frame-v9">
+                <img src="assets/logo-construction-clearspace.png" alt="Side London logo construction and clearspace">
+              </div>
+            </div>
+
+            <div class="logo-minimum-v9">
+              <div>
+                <div class="logo-image-label-v9">Editorial</div>
+                <div class="logo-image-frame-v9">
+                  <img src="assets/logo-minimum-print.png" alt="Side London minimum print size">
+                </div>
+              </div>
+
+              <div>
+                <div class="logo-image-label-v9">On Screen</div>
+                <div class="logo-image-frame-v9">
+                  <img src="assets/logo-minimum-screen.png" alt="Side London minimum screen size">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="usage-panel-v9">
+            <h3>Usage Principle</h3>
+            <p class="lead-rule-v9">The wordmark should remain quiet and exact. Keep enough surrounding space, preserve the original proportions, and avoid applying decorative effects.</p>
+
+            <div class="usage-rule-list-v9">
+              <div class="usage-rule-v9">
+                <h4>Clearspace</h4>
+                <p>Maintain the protected area shown in the construction guide.</p>
+              </div>
+
+              <div class="usage-rule-v9">
+                <h4>Minimum Size</h4>
+                <p>Use 8mm in print and 22px on screen to preserve legibility.</p>
+              </div>
+
+              <div class="usage-rule-v9">
+                <h4>Do not alter</h4>
+                <p>Do not stretch, recolor, outline or distort the logo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="color" class="section container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Color<br>System</h2>
+        <p class="section-copy">A restrained neutral palette keeps the archive and exhibition materials visually consistent.</p>
+      </div>
+
+      <div class="color-system-v11 reveal">
+        <div class="color-card-grid-v11">
+          <div class="color-card-v11 black" style="--chip:#0A0A0A;">
+            <h3>Black</h3>
+            <p class="hex">#0A0A0A</p>
+            <div class="spec">
+              <span class="spec-label">Main Color</span>
+              <span>R 10&nbsp;&nbsp;G 10&nbsp;&nbsp;B 10</span>
+              <span>C 0&nbsp;&nbsp;M 0&nbsp;&nbsp;Y 0&nbsp;&nbsp;K 96</span>
+            </div>
+          </div>
+
+          <div class="color-card-v11" style="--chip:#F5F5F7;">
+            <h3>Gallery Grey</h3>
+            <p class="hex">#F5F5F7</p>
+            <div class="spec">
+              <span class="spec-label">Main Color</span>
+              <span>R 245&nbsp;&nbsp;G 245&nbsp;&nbsp;B 247</span>
+              <span>C 1&nbsp;&nbsp;M 1&nbsp;&nbsp;Y 0&nbsp;&nbsp;K 3</span>
+            </div>
+          </div>
+
+          <div class="color-card-v11" style="--chip:#FBFBFD;">
+            <h3>Archive White</h3>
+            <p class="hex">#FBFBFD</p>
+            <div class="spec">
+              <span class="spec-label">Main Color</span>
+              <span>R 241&nbsp;&nbsp;G 241&nbsp;&nbsp;B 253</span>
+              <span>C 1&nbsp;&nbsp;M 1&nbsp;&nbsp;Y 0&nbsp;&nbsp;K 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="type" class="section container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Typography</h2>
+        <p class="section-copy">The type system pairs Neue Montreal for English with Asta Sans for Korean. Large titles create scale, while body text remains restrained and readable.</p>
+      </div>
+
+      <div class="type-section-v10 reveal">
+        <div class="type-panel-v10">
+          <div class="type-left-v10">
+            <span class="type-label">English Typeface</span>
+            <div class="type-glyph-v10">Aa</div>
+          </div>
+
+          <div class="type-right-v10">
+            <h3>Neue Montreal / clean English grotesk</h3>
+            <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>1234567890 !@#$%^&amp;*()</p>
+          </div>
+        </div>
+
+        <div class="type-panel-v10">
+          <div class="type-left-v10">
+            <span class="type-label">Korean Typeface</span>
+            <div class="type-glyph-v10">가</div>
+          </div>
+
+          <div class="type-right-v10">
+            <h3>Asta Sans / clean Korean pairing</h3>
+            <p>가나다라마바사아자차카타파하<br>0123456789 !@#$%^&amp;*()</p>
+          </div>
+        </div>
+
+        <div class="type-scale-v10">
+          <div class="type-scale-row-v10">
+            <div class="scale-label">H1</div>
+            <div class="scale-copy h1">The exhibition continues</div>
+            <div class="scale-size">96px</div>
+          </div>
+
+          <div class="type-scale-row-v10">
+            <div class="scale-label">H2</div>
+            <div class="scale-copy h2">The exhibition continues</div>
+            <div class="scale-size">60px</div>
+          </div>
+
+          <div class="type-scale-row-v10">
+            <div class="scale-label">Body</div>
+            <div class="scale-copy body">The exhibition continues beyond the room.</div>
+            <div class="scale-size">18px</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="applications" class="section applications container">
+      <div class="project-layout">
+        <aside class="project-side reveal">
+          <h2>Applications</h2>
+          <p>Digital Publishing / 2026</p>
+          <div class="filters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="editorial">Editorial</button>
+            <button class="filter" data-filter="digital">Digital</button>
+            <button class="filter" data-filter="photo">Photo</button>
+          </div>
+        </aside>
+
+        <div class="project-list reveal">
+                              <a class="application-item card project-card" data-category="editorial" href="brochure.html">
+            <div class="project-meta">
+              <div class="project-name">Brochure</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Editorial</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb">
+              <img src="assets/applications/brochure/brochure_01.png" alt="Side London Brochure preview">
+              <div class="project-overlay">
+                <h3>Brochure</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="editorial" href="poster.html">
+            <div class="project-meta">
+              <div class="project-name">Poster</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Editorial</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb">
+              <img src="assets/applications/poster/poster_01.jpg" alt="Side London Poster preview">
+              <div class="project-overlay">
+                <h3>Poster</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="digital" href="web.html">
+            <div class="project-meta">
+              <div class="project-name">Web</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Digital</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb">
+              <img src="assets/applications/web/web_01.png" alt="Side London Web preview">
+              <div class="project-overlay">
+                <h3>Web</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="editorial" href="business-card.html">
+            <div class="project-meta">
+              <div class="project-name">Business Card</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Editorial</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/applications/business-card/business-card_01.png" alt="Side London Business Card preview">
+              <div class="project-overlay">
+                <h3>Business Card</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="digital" href="logo-motion.html">
+            <div class="project-meta">
+              <div class="project-name">Logo Motion</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Motion</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/logo-motion-preview.svg" alt="Side London Logo Motion preview">
+              <div class="project-overlay">
+                <h3>Logo Motion</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="digital" href="banner.html">
+            <div class="project-meta">
+              <div class="project-name">Banner</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Digital</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/applications/banner/banner_01.png" alt="Side London Banner preview">
+              <div class="project-overlay">
+                <h3>Banner</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="digital" href="card-news.html">
+            <div class="project-meta">
+              <div class="project-name">Card News</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Digital</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/applications/card-news/card-news_01.png" alt="Side London Card News preview">
+              <div class="project-overlay">
+                <h3>Card News</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="editorial" href="caption.html">
+            <div class="project-meta">
+              <div class="project-name">Caption</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Editorial</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/applications/caption/caption_01.png" alt="Side London Caption preview">
+              <div class="project-overlay">
+                <h3>Caption</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="editorial" href="exhibition-catalog.html">
+            <div class="project-meta">
+              <div class="project-name">Exhibition Catalog</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Editorial</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_01.jpg" alt="Side London Exhibition Catalog preview">
+              <div class="project-overlay">
+                <h3>Exhibition Catalog</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="photo" href="exterior-shot.html">
+            <div class="project-meta">
+              <div class="project-name">Exterior Shot of the Gallery</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Photo</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/exterior-shot-preview.svg" alt="Side London Exterior Shot of the Gallery preview">
+              <div class="project-overlay">
+                <h3>Exterior Shot of the Gallery</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="photo" href="gallery-interior-photos.html">
+            <div class="project-meta">
+              <div class="project-name">Gallery Interior Photos</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Photo</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/gallery-interior-preview.svg" alt="Side London Gallery Interior Photos preview">
+              <div class="project-overlay">
+                <h3>Gallery Interior Photos</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="application-item card project-card" data-category="photo" href="photos.html">
+            <div class="project-meta">
+              <div class="project-name">Photos</div>
+              <div class="project-tags"><span class="tag">2026</span><span class="tag">Photo</span></div>
+            </div>
+            <div class="thumbnail media-frame project-thumb small-preview">
+              <img src="assets/photos-preview.svg" alt="Side London Photos preview">
+              <div class="project-overlay">
+                <h3>Photos</h3>
+                <span>Open project →</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <aside class="contact-side reveal">
+          <a href="#home">Back to top ↑</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta container">
+      <div class="cta-box reveal">
+        <div>
+          <h2>Need more?</h2>
+          <p>Explore the full Side London brand archive including printed applications, exhibition imagery and digital publishing materials.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Digital Publishing / 2026</span>
+    <span>Side London Brand Archive</span>
+  </footer>
+
+  <script>
+    const navLinks = [...document.querySelectorAll(".nav a")];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = "#" + entry.target.id;
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === id));
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("in");
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const filters = document.querySelectorAll("[data-filter]");
+    const cards = document.querySelectorAll("[data-category]");
+
+    filters.forEach(filter => {
+      filter.addEventListener("click", () => {
+        filters.forEach(f => f.classList.remove("active"));
+        filter.classList.add("active");
+        const value = filter.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = value === "all" || card.dataset.category === value ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

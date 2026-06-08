@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exhibition Catalog — Side London</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #eeeeee;
+      --ink: #050505;
+      --muted: #707070;
+      --line: rgba(0,0,0,.10);
+      --tag-bg: #050505;
+      --tag-fg: #ffffff;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: Inter, "Neue Montreal", Pretendard, "Noto Sans KR", Arial, sans-serif;
+      letter-spacing: -0.04em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(var(--max), calc(100% - 64px));
+      margin: 0 auto;
+      padding: 22px 0 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-weight: 400;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 56px;
+      flex: 1;
+    }
+
+    .meta { padding-top: 18px; }
+
+    .meta h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      font-weight: 400;
+    }
+
+    .meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    .detail { min-width: 0; }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 0.96;
+      letter-spacing: -0.075em;
+      font-weight: 400;
+    }
+
+    .tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 10px;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      font-size: 15px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 22px;
+      margin-top: 8px;
+      max-width: 860px;
+    }
+
+    figure { margin: 0; }
+
+    .media-slot {
+      width: 100%;
+      min-height: 360px;
+      background: var(--paper);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-slot img,
+    .media-slot video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .media-caption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        width: min(var(--max), calc(100% - 36px));
+        padding-top: 18px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .meta { padding-top: 0; }
+
+      .detail-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tags { justify-content: flex-start; }
+
+      .back-link { font-size: 20px; }
+
+      .footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .media-slot { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="back-link" href="index.html#applications" aria-label="Back to applications">
+        <span>←</span>
+        <span>Back</span>
+      </a>
+      <div></div>
+    </header>
+
+    <section class="content">
+      <aside class="meta">
+        <h2>Featured Project</h2>
+        <p>Applications<br>2026</p>
+      </aside>
+
+      <section class="detail">
+        <div class="detail-head">
+          <h1 class="detail-title">Exhibition Catalog</h1>
+          <div class="tags">
+            <span class="tag">2026</span>
+            <span class="tag">Editorial Design</span>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_01.jpg" alt="Side London application image 01">
+            </div>
+            <figcaption class="media-caption">Image 01</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_02.png" alt="Side London application image 02">
+            </div>
+            <figcaption class="media-caption">Image 02</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_03.png" alt="Side London application image 03">
+            </div>
+            <figcaption class="media-caption">Image 03</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_04.png" alt="Side London application image 04">
+            </div>
+            <figcaption class="media-caption">Image 04</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_05.png" alt="Side London application image 05">
+            </div>
+            <figcaption class="media-caption">Image 05</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_06.png" alt="Side London application image 06">
+            </div>
+            <figcaption class="media-caption">Image 06</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot">
+              <img src="assets/applications/exhibition-catalog/exhibition-catalog_07.png" alt="Side London application image 07">
+            </div>
+            <figcaption class="media-caption">Image 07</figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Digital Publishing / 2026</span>
+      <span>Side London Brand Archive</span>
+    </footer>
+  </main>
+</body>
+</html>
